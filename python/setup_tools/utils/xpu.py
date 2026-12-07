@@ -977,7 +977,7 @@ def register_cache(cache, flagtree_backend, check_env, set_llvm_env):
         md5_digest="bf4a67e0", version="v0.3.6.9.1",
         post_hook=lambda path: install_sdnn_objects(path, cache.flagtree_dir))
     cache.store(
-        file="xpu-python-impl-so_v0.3.6.9.2", condition=is_xpu,
+        file="xpu-python-impl-so_v0.3.6.9.5", condition=is_xpu,
         # The XPU Python implementation, compiled to extension modules.  abi3
         # (`Py_LIMITED_API`) is what makes this shippable as a prebuilt artifact
         # at all: one `.so` serves every CPython >= 3.8, so the package does not
@@ -988,11 +988,12 @@ def register_cache(cache, flagtree_backend, check_env, set_llvm_env):
         # The `.py` it replaces are absent from the tree on purpose -- this
         # download is the only source for them, so a fetch failure must surface
         # rather than fall back to readable sources that no longer exist.
-        url="https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-python-impl-so_v0.3.6.9.2.tar.gz",
+        url="https://klx-sdk-release-public.su.bcebos.com/XTriton/xpu-python-impl-so_v0.3.6.9.5.tar.gz",
         # Only the first 8 hex chars of the digest are compared (see
         # setup_helper.check_file). Use the file's md5, not BOS's multipart ETag
         # (an ETag prefixed with '-' is not the file md5).
-        md5_digest="98126024", version="v0.3.6.9.2",
+        # sha256 3d1f2f4d06b76b0b928552cce0adb3641cc266d0435e05b48e900c5483033ed2
+        md5_digest="34d2303c", version="v0.3.6.9.5",
         post_hook=lambda path: install_python_impl(path, cache.flagtree_dir))
     cache.store(
         file="xtdk-llvm19_20261013",
